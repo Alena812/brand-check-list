@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чек-лист: пора ли бренду меняться — арт-максименко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pixelify+Sans:wght@400;500&family=Unbounded:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfdff;--fg:#0a0a0a;--soft:#6b6b78;--mut:#c9c9d1;--line:#e4e4ec;--acc:#2b2ac4;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b12;--fg:#f4f4f8;--soft:#9a9aab;--mut:#3a3a48;--line:#22222e;--acc:#5b5af5;--on:#fff}}
+:root[data-theme="dark"]{--bg:#0b0b12;--fg:#f4f4f8;--soft:#9a9aab;--mut:#3a3a48;--line:#22222e;--acc:#5b5af5;--on:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 19px/1.45 "Jost","Century Gothic",Futura,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,3vw,44px)}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;font-size:20px}
+.logo{font-weight:300;text-decoration:none;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(20px,2.4vw,30px)}
+header a.w{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+h1{font:300 clamp(34px,8.6vw,132px)/.98 "Unbounded","Montserrat",sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:clamp(28px,6vw,80px) 0 0}
+.hero-sub{display:flex;gap:clamp(18px,4vw,60px);align-items:flex-end;flex-wrap:wrap;margin:28px 0 0}
+.pix{font:400 clamp(19px,2vw,26px)/1.25 "Jost","Century Gothic",Futura,sans-serif;margin:0;max-width:16em}
+.lead{max-width:30em;margin:0;font-size:clamp(19px,1.7vw,23px)}
+.lead em{font-style:italic}
+.how{margin:clamp(48px,8vw,110px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;border-top:1px solid var(--line);padding-top:22px}
+.how h2,.sec h2,.res h2,.next h2{font:300 clamp(24px,3.2vw,44px)/1.1 "Unbounded","Montserrat",sans-serif;letter-spacing:-.02em;margin:0}
+.how p{margin:0;max-width:34em;color:var(--soft)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;border-top:1px solid var(--line);padding:30px 0 40px;margin-top:40px}
+.sec .num{font:400 18px "Pixelify Sans",monospace;color:var(--acc);display:block;margin-bottom:12px}
+.q{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:16px 0;cursor:pointer}
+.q .dot{flex:none;width:28px;height:28px;margin-top:1px;border:1.5px solid var(--acc);border-radius:50%;display:grid;place-items:center;transition:background .18s}
+.q .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--on);transform:scale(0);transition:transform .18s}
+.q[aria-checked="true"] .dot{background:var(--acc)}
+.q[aria-checked="true"] .dot::after{transform:scale(1)}
+.test{margin:20px 0 0;color:var(--soft);font-style:italic}
+.test b{font-weight:500;font-style:normal;color:var(--fg)}
+.res{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px}
+.score{display:flex;align-items:center;gap:22px}
+.circle{width:clamp(130px,16vw,190px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;text-align:center;font:300 clamp(34px,5vw,60px)/1 "Unbounded",sans-serif}
+.circle small{display:block;font:300 15px "Jost",sans-serif;opacity:.8;margin-top:6px}
+#verdict{margin:0;max-width:30em;min-height:5.5em}
+#verdict strong{font-weight:500}
+.reset{margin-top:14px;background:none;border:0;border-bottom:1px solid currentColor;color:var(--soft);font:inherit;padding:0 0 2px;cursor:pointer}
+.next{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px}
+.next ol{margin:0;padding-left:1.2em;max-width:34em}
+.next li{margin-bottom:14px}
+.cta{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);padding:clamp(50px,9vw,120px) 0}
+.big,.sm{border-radius:50%;display:grid;place-items:center;text-decoration:none;text-align:center;transition:transform .2s}
+.big{width:clamp(180px,26vw,320px);aspect-ratio:1;background:var(--acc);color:var(--on);font-size:clamp(19px,2vw,26px);line-height:1.2}
+.sm{width:clamp(54px,7vw,88px);aspect-ratio:1;border:1.5px solid var(--acc);color:var(--acc);font-size:clamp(16px,2vw,24px)}
+.big:hover,.sm:hover{transform:scale(1.05)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);font-size:17px}
+@media (max-width:760px){.how,.sec,.res,.next{grid-template-columns:minmax(0,1fr)}.score{flex-wrap:wrap}}
+@media print{.reset,.cta{display:none}.q{break-inside:avoid}.sec{break-inside:avoid}body{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="https://art-maksimenko.ru/" target="_blank" rel="noopener">арт—максименко</a><a class="w" href="https://t.me/Artmaksimenko" target="_blank" rel="noopener">написать мне</a></header>
+
+<h1>Пора ли<br>бренду<br>меняться</h1>
+<div class="hero-sub">
+<p class="pix">чек-лист для владельцев бизнеса и маркетологов</p>
+<p class="lead">Двадцать вопросов о том, как бренд выглядит <em>для клиентов</em>, а не для вас. Отмечайте то, что узнаёте, и внизу появится результат.</p>
+</div>
+
+<div class="how"><h2>Как проходить</h2><p>Потратьте пятнадцать минут. Откройте сайт, презентацию, соцсети и всё, что видит клиент. Отвечайте честно: за каждое «да» отметьте пункт. Страница ничего не сохраняет, ответы остаются только у вас.</p></div>
+
+<section class="sec" data-sec><div><span class="num">01</span><h2>Вы стесняетесь показывать бренд клиентам</h2></div>
+<div><div class="items">
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Вы отправляете PDF вместо ссылки на сайт</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Вы добавляете «извините, это старая версия» или «мы скоро обновим»</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Вы избегаете открывать сайт на встрече</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Презентацию приходится «допиливать» под каждого клиента</span></button></div>
+<p class="test"><b>Быстрый тест:</b> откройте презентацию на десять секунд глазами клиента. Понятно ли, чем вы занимаетесь? Выглядит ли это на уровне конкурентов?</p></div></section>
+
+<section class="sec" data-sec><div><span class="num">02</span><h2>Сайт, соцсети и материалы выглядят как разные компании</h2></div>
+<div><div class="items">
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Цвета на сайте, в соцсетях и в презентации отличаются</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>В разных местах используются разные шрифты</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Тон текстов разный: где-то официальный, где-то разговорный</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>У команды нет правил оформления, или они есть, но ими не пользуются</span></button></div>
+<p class="test"><b>Быстрый тест:</b> положите рядом сайт, пост в соцсетях, презентацию и визитку. Видно ли, что это одна компания?</p></div></section>
+
+<section class="sec" data-sec><div><span class="num">03</span><h2>Вы выросли, а визуал остался от старта</h2></div>
+<div><div class="items">
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Фирменный стиль делали, когда вы были меньше или продавали другое</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Ваша аудитория или цены изменились, а визуал нет</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Вы вышли на новый рынок или сегмент, но выглядите как раньше</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Логотип плохо работает в мелком размере, на тёмном фоне или на экране</span></button></div>
+<p class="test"><b>Быстрый тест:</b> подходит ли ваш визуал тем клиентам, которых вы хотите через год, а не тем, что были при запуске?</p></div></section>
+
+<section class="sec" data-sec><div><span class="num">04</span><h2>Конкуренты выглядят дороже, хотя продукт у вас лучше</h2></div>
+<div><div class="items">
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Похожие по уровню компании воспринимаются как более дорогие</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Клиенты часто торгуются по цене</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Вам приходится объяснять, почему вы стоите своих денег</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Рядом с двумя конкурентами ваша компания выглядит менее уверенно</span></button></div>
+<p class="test"><b>Быстрый тест:</b> покажите сайты трёх компаний (ваш и двух конкурентов) незнакомому человеку и спросите, кто из них дороже.</p></div></section>
+
+<section class="sec" data-sec><div><span class="num">05</span><h2>Вы объясняете словами то, что должен говорить визуал</h2></div>
+<div><div class="items">
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>На встречах приходится долго рассказывать, кто вы и для кого</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Первый экран сайта не отвечает за пять секунд на вопрос «что это и зачем мне»</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Слоган делает работу, которую должен делать весь визуал</span></button>
+<button class="q" role="checkbox" aria-checked="false"><span class="dot"></span><span>Клиенты пересказывают, чем вы занимаетесь, не так, как вам хотелось бы</span></button></div>
+<p class="test"><b>Быстрый тест:</b> попросите трёх клиентов описать вашу компанию одной фразой. Совпадает ли это с тем, что вы хотите о себе говорить?</p></div></section>
+
+<section class="res" aria-live="polite"><h2>Результат</h2>
+<div><div class="score"><div class="circle"><span><span id="n">0</span><small>из 20</small></span></div>
+<p id="verdict">Отметьте пункты выше, и здесь появится вывод.</p></div>
+<button class="reset" id="reset" type="button">сбросить ответы</button></div></section>
+
+<section class="next"><h2>Что делать дальше</h2>
+<div><ol>
+<li>Соберите все точки контакта с брендом в одном файле: сайт, презентацию, соцсети, упаковку, документы.</li>
+<li>Запишите три слова, которыми вы хотите, чтобы описывали вашу компанию.</li>
+<li>Покажите материалы пяти людям, которые вас не знают, и спросите, что они запомнили. Сравните с вашими тремя словами.</li>
+</ol>
+<p style="color:var(--soft);max-width:34em">Это ориентир, а не диагноз. Если баллов мало, но один пункт даёт сильную боль, начните с него.</p></div></section>
+
+<div class="cta"><a class="sm" href="mailto:hello@art-maksimenko.ru" aria-label="Почта">@</a><a class="big" href="https://t.me/Artmaksimenko" target="_blank" rel="noopener">обсудить<br>результат</a><a class="sm" href="https://art-maksimenko.ru/" target="_blank" rel="noopener" aria-label="Сайт">Ꞇ</a></div>
+
+<footer><span>hello@art-maksimenko.ru</span><span>арт-директор, бренд и сайт</span><span>t.me/Artmaksimenko</span></footer>
+</div>
+<script>
+(function(){
+var qs=[].slice.call(document.querySelectorAll('.q')),n=document.getElementById('n'),v=document.getElementById('verdict');
+function render(){
+var c=qs.filter(function(b){return b.getAttribute('aria-checked')==='true'}).length;n.textContent=c;
+if(c===0){v.innerHTML='Отметьте пункты выше, и здесь появится вывод.';return}
+if(c<=5)v.innerHTML='<strong>Бренд в порядке.</strong> Достаточно точечных обновлений: шаблонов, отдельных страниц, материалов.';
+else if(c<=12)v.innerHTML='<strong>Нужна точечная переработка.</strong> Скорее всего, не хватает системы: единых правил для цвета, шрифтов, тона и шаблонов. Обновление сайта или фирменных материалов даст заметный эффект.';
+else v.innerHTML='<strong>Бренд перестал соответствовать тому, чем стала компания.</strong> Стоит рассмотреть ребрендинг: не только новый логотип, а пересборку всей системы.'}
+qs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true');render()})});
+document.getElementById('reset').addEventListener('click',function(){qs.forEach(function(b){b.setAttribute('aria-checked','false')});render()});
+})();
+</script>
+</body>
+</html>
